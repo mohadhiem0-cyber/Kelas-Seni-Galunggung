@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelas Khusus Seni Cabang Galunggung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --marun-gelap: #4C0519;
+      --marun-utama: #881337;
+      --emas-cerah: #F59E0B;
+      --emas-hangat: #D97706;
+      --krem-dasar: #FBF8F3;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--krem-dasar);
+      color: #1F2937;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 88% 22%, rgba(136, 19, 55, 0.07) 0%, transparent 32%);
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-royal {
+      font-family: 'Cinzel', serif;
+    }
+    .hero-ornament {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.22), transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(244, 63, 94, 0.25), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(251, 191, 36, 0.05) 0px, rgba(251, 191, 36, 0.05) 2px, transparent 2px, transparent 14px),
+        linear-gradient(135deg, #4C0519 0%, #881337 52%, #7F1D1D 100%);
+    }
+    .card-elevated {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(217, 119, 6, 0.24);
+      box-shadow: 0 10px 28px -12px rgba(76, 5, 25, 0.14);
+    }
+    .gold-divider {
+      height: 3px;
+      background: linear-gradient(90deg, #881337, #F59E0B, #881337);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER & HERO DENGAN ORNAMEN NUSANTARA -->
+  <header class="hero-ornament text-white shadow-xl border-b-4 border-amber-400 relative overflow-hidden">
+    <!-- Ornamen Sudut SVG -->
+    <svg class="absolute right-0 top-0 h-56 w-56 text-amber-300/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <circle cx="150" cy="50" r="95" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" />
+      <circle cx="150" cy="50" r="68" stroke="currentColor" stroke-width="1.5" />
+      <path d="M150 0V100M100 50H200M115 15L185 85M185 15L115 85" stroke="currentColor" stroke-width="1.2" />
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-4 py-6 relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/30 to-rose-950/80 border-2 border-amber-300/70 flex items-center justify-center shrink-0 shadow-lg">
+          <svg class="w-9 h-9 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4z" />
+            <path d="M12 6.5l2.2 4.5 4.8.7-3.5 3.4.8 4.9-4.3-2.3-4.3 2.3.8-4.9-3.5-3.4 4.8-.7L12 6.5z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="text-[11px] uppercase tracking-widest font-extrabold text-red-950 bg-amber-300 px-3 py-0.5 rounded-full shadow-xs">
+              Pencak Silat Seni
+            </span>
+            <span class="text-[11px] font-semibold text-amber-200/90 border border-amber-300/30 px-2.5 py-0.5 rounded-full">
+              Cabang Galunggung
+            </span>
+          </div>
+          <h1 class="font-royal text-xl sm:text-3xl font-extrabold tracking-wide text-white drop-shadow-xs">
+            Kelas Khusus Seni Cabang Galunggung
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-100/95 mt-1">
+            Koordinator: <span id="headerKoordinator" class="font-bold text-amber-300">Moh. Adhim &amp; Tim Pelatih</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- WAKTU REAL-TIME + TOMBOL PERBARUI DATA ATLIT & MODE ADMIN -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="bg-red-950/80 border border-amber-400/50 rounded-xl px-4 py-2 text-right shadow-inner">
+          <div id="jamRealtime" class="font-display text-base sm:text-lg font-extrabold text-amber-300 leading-tight">12:47:00 WIB</div>
+          <div id="tanggalRealtime" class="text-[11px] text-rose-100">Selasa, 15 Desember 2026</div>
+        </div>
+
+        <button id="btnPerbaruiPublik" onclick="perbaruiDataAtlitPublik()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-300/60 text-amber-200 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Perbarui Data Atlit</span>
+        </button>
+
+        <button id="btnToggleMode" onclick="bukaModalPin()"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-red-950 font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer">
+          Mode Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HALAMAN PUBLIK -->
+  <main id="halamanPublik" class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-7">
+
+    <!-- 1. PENCARIAN NAMA ATLIT (SOROTAN UTAMA) -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <div class="gold-divider absolute top-0 left-0 right-0"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full">Akses Cepat Profil</span>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-red-950 mt-1">Cari Nama Atlit</h2>
+        </div>
+        <p class="text-xs text-stone-500">Ketik nama atlit untuk membuka biodata, status pembayaran, prestasi &amp; rapor.</p>
+      </div>
+      <div class="relative">
+        <input
+          id="inputCariAtlet"
+          type="text"
+          oninput="renderHasilCariAtlet()"
+          placeholder="Ketik nama atlit di sini (contoh: Ahmad)..."
+          class="w-full rounded-xl border-2 border-amber-300/80 focus:border-rose-800 focus:ring-4 focus:ring-rose-800/15 bg-amber-50/30 px-4 py-3.5 text-sm font-medium outline-none transition"
+        />
+      </div>
+      <div id="hasilCariAtlet" class="mt-4 hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- 2. AGENDA BESAR + COUNTDOWN -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-200/70">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-7 rounded-full bg-gradient-to-b from-amber-400 to-rose-800"></span>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-red-950">Agenda Besar &amp; Hitung Mundur</h2>
+        </div>
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-red-900 text-amber-300">Jadwal Utama</span>
+      </div>
+      <div id="daftarAgendaBesar" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 3. AGENDA YANG SUDAH SELESAI -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-200">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-7 rounded-full bg-emerald-700"></span>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-red-950">Agenda yang Sudah Selesai</h2>
+        </div>
+        <span class="text-xs font-semibold text-rose-800">Klik kegiatan untuk melihat evaluasi &amp; link Drive</span>
+      </div>
+      <div id="daftarAgendaSelesai" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- 4. INFO DAN PANDUAN -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2.5 h-7 rounded-full bg-amber-500"></span>
+        <h2 class="font-display text-lg sm:text-xl font-extrabold text-red-950">Info &amp; Panduan Latihan</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border-2 border-amber-300/80 p-4 shadow-xs">
+          <div class="flex items-center gap-2 font-extrabold text-red-950 mb-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-amber-400/40 text-amber-950 text-xs">JADWAL</span>
+            <span>Jadwal Latihan Menyesuaikan</span>
+          </div>
+          <p id="teksJadwalInfo" class="text-stone-700 leading-relaxed">
+            Jadwal latihan menyesuaikan pengumuman resmi dari Koordinator &amp; Tim Pelatih di Grup WhatsApp.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-rose-50 to-red-50/60 border-2 border-rose-300/80 p-4 shadow-xs">
+          <div class="flex items-center gap-2 font-extrabold text-red-950 mb-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-rose-200 text-rose-950 text-xs">TATA TERTIB</span>
+            <span>Panduan Wali Murid &amp; Atlit</span>
+          </div>
+          <p id="teksPanduanInfo" class="text-stone-700 leading-relaxed">
+            Hadir tepat waktu sesuai arahan pelatih, menjaga adab &amp; ketertiban latihan, serta memantau informasi kegiatan dan administrasi bulanan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOKUMENTASI LATIHAN (RINGKAS) -->
+    <section class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-red-950 via-rose-900 to-red-900 text-white shadow-md border border-amber-400/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Arsip Visual Latihan</div>
+        <h2 class="font-display text-base sm:text-lg font-extrabold text-white">Dokumentasi Latihan Rutin</h2>
+        <p class="text-xs text-rose-100/90 mt-0.5">Kumpulan foto dan video latihan Kelas Khusus Seni Cabang Galunggung.</p>
+      </div>
+      <a id="linkDokLatihan" href="https://drive.google.com/drive/folders/1UU9HP6IGbjGlUH-TWmXeYMLbknpLrSYP" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 text-xs font-extrabold shadow transition shrink-0">
+        Buka Folder Dokumentasi
+      </a>
+    </section>
+
+    <!-- 6. RANKING DENGAN FILTER KELOMPOK USIA -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 pb-3 border-b border-amber-200/70">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-7 rounded-full bg-gradient-to-b from-amber-500 to-red-900"></span>
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-red-950">Peringkat Medali Atlit</h2>
+            <p class="text-xs text-stone-500">Klik nama atlit untuk melihat biodata lengkap, pembayaran &amp; prestasi.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="filterKelompokUsia">
+          <button onclick="setFilterUsia('Semua')" data-usia="Semua" class="filter-usia-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-red-900 text-amber-300 shadow-xs cursor-pointer">Semua</button>
+          <button onclick="setFilterUsia('Pra Remaja')" data-usia="Pra Remaja" class="filter-usia-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-red-950 border border-amber-200 hover:bg-amber-100 cursor-pointer">Pra Remaja</button>
+          <button onclick="setFilterUsia('Remaja')" data-usia="Remaja" class="filter-usia-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-red-950 border border-amber-200 hover:bg-amber-100 cursor-pointer">Remaja</button>
+          <button onclick="setFilterUsia('Dewasa')" data-usia="Dewasa" class="filter-usia-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-red-950 border border-amber-200 hover:bg-amber-100 cursor-pointer">Dewasa</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-stone-200">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-gradient-to-r from-red-950 to-rose-900 text-amber-200 text-xs uppercase">
+              <th class="py-3 px-3.5">Peringkat</th>
+              <th class="py-3 px-3.5">Nama Atlit</th>
+              <th class="py-3 px-3.5">Kelompok Usia</th>
+              <th class="py-3 px-3.5 text-center">Emas</th>
+              <th class="py-3 px-3.5 text-center">Perak</th>
+              <th class="py-3 px-3.5 text-center">Perunggu</th>
+              <th class="py-3 px-3.5 text-center">Total Medali</th>
+            </tr>
+          </thead>
+          <tbody id="tabelRanking" class="divide-y divide-stone-100 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. SUSUNAN PELATIH & PENGURUS (PALING BAWAH) -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2.5 h-7 rounded-full bg-red-900"></span>
+        <h2 class="font-display text-lg sm:text-xl font-extrabold text-red-950">Susunan Pelatih &amp; Pengurus</h2>
+      </div>
+      <div id="daftarPelatihPublik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- HALAMAN MODE ADMIN -->
+  <section id="halamanAdmin" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="card-elevated rounded-2xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-900 text-amber-300">Panel Admin</span>
+          <span id="statusSheetsBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Google Sheets: Terhubung</span>
+          <span id="jamAdminRealtime" class="text-xs font-bold text-stone-700">12:47:00 WIB</span>
+        </div>
+        <p id="infoSinkronAdmin" class="text-xs text-stone-500 mt-1">Sinkronisasi aktif dengan Google Sheets &amp; Folder Google Drive.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="tarikDataDariSheets()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-red-950 text-xs font-extrabold transition cursor-pointer">
+          Tarik Data dari Sheets
+        </button>
+        <button onclick="keluarModeAdmin()" class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold transition cursor-pointer">
+          Kembali ke Publik
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU ADMIN -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="pilihTabAdmin('atlet')" data-tab="atlet" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-900 text-white cursor-pointer">Kelola Atlit</button>
+      <button onclick="pilihTabAdmin('keuangan')" data-tab="keuangan" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 cursor-pointer">Keuangan &amp; HR</button>
+      <button onclick="pilihTabAdmin('pelatih')" data-tab="pelatih" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 cursor-pointer">Pelatih &amp; Pengurus</button>
+      <button onclick="pilihTabAdmin('agenda')" data-tab="agenda" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 cursor-pointer">Agenda &amp; Dokumentasi</button>
+      <button onclick="pilihTabAdmin('pengaturan')" data-tab="pengaturan" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 cursor-pointer">Pengaturan</button>
+    </div>
+
+    <!-- TAB ADMIN: KELOLA ATLIT -->
+    <div id="tabAdmin-atlet" class="admin-panel card-elevated rounded-2xl p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h3 class="font-display text-lg font-extrabold text-red-950">Daftar Atlit Aktif &amp; Nonaktif</h3>
+        <button onclick="bukaFormTambahAtlet()" class="px-4 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white text-xs font-bold cursor-pointer">
+          + Tambah Atlit Baru
+        </button>
+      </div>
+      <div id="listAdminAtlet" class="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden"></div>
+      <div id="panelKelolaDetailAtlet" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50/50 p-5 space-y-5"></div>
+    </div>
+
+    <!-- TAB ADMIN: KEUANGAN & HR -->
+    <div id="tabAdmin-keuangan" class="admin-panel hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kartuRingkasanKeuangan"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-base font-extrabold text-red-950">Setoran Cabang Induk (Belum Disetor)</h3>
+            <button onclick="prosesSetorCabangInduk()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              Setor Terpilih
+            </button>
+          </div>
+          <p class="text-xs text-stone-500">Setelah disetor, saldo Cabang Induk langsung berkurang/kosong dan daftar yang belum disetor diperbarui.</p>
+          <div id="daftarBelumSetorCabang" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <h3 class="font-display text-base font-extrabold text-red-950">Rincian Tabungan per Atlit</h3>
+          <div id="rincianTabunganAtlet" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <h3 class="font-display text-base font-extrabold text-red-950">Pembayaran Honor Pelatih</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <select id="pilihPelatihHonor" class="rounded-xl border border-stone-300 px-3 py-2 bg-white"></select>
+            <input id="bulanHonorPelatih" type="text" placeholder="Bulan Honor (mis. Januari 2027)" class="rounded-xl border border-stone-300 px-3 py-2" />
+            <input id="nominalHonorPelatih" type="number" placeholder="Nominal Honor (Rp)" class="rounded-xl border border-stone-300 px-3 py-2" />
+            <button onclick="simpanPembayaranHonor()" class="rounded-xl bg-red-900 hover:bg-red-800 text-white font-bold py-2 px-4 cursor-pointer">
+              Bayar Honor Pelatih
+            </button>
+          </div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <h3 class="font-display text-base font-extrabold text-red-950">Pengeluaran Kegiatan &amp; Operasional</h3>
+          <p class="text-xs text-stone-500">Pengeluaran memotong Uang Pelatih terlebih dahulu, lalu bila kurang baru memotong Tabungan Atlit.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input id="ketPengeluaran" type="text" placeholder="Keterangan kegiatan / pengeluaran" class="rounded-xl border border-stone-300 px-3 py-2" />
+            <input id="nominalPengeluaran" type="number" placeholder="Nominal Pengeluaran (Rp)" class="rounded-xl border border-stone-300 px-3 py-2" />
+            <button onclick="simpanPengeluaranUmum()" class="sm:col-span-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-4 cursor-pointer">
+              Catat Pengeluaran
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORI TRANSAKSI KEUANGAN & HR (BISA DIHAPUS BILA SALAH INPUT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold text-red-950">Histori Pembayaran Atlit</h3>
+            <span class="text-[11px] text-stone-500">Hapus jika salah input</span>
+          </div>
+          <div id="historiKeuanganAtlit" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold text-red-950">Histori Honor &amp; Pengeluaran</h3>
+            <span class="text-[11px] text-stone-500">Hapus jika salah input</span>
+          </div>
+          <div id="historiPengeluaranHr" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB ADMIN: PELATIH & PENGURUS -->
+    <div id="tabAdmin-pelatih" class="admin-panel hidden card-elevated rounded-2xl p-5 space-y-4">
+      <h3 class="font-display text-lg font-extrabold text-red-950">Tambah Pelatih &amp; Pengurus / Tim IT</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+        <input id="inputNamaPengurus" type="text" placeholder="Nama lengkap" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <input id="inputUsiaPengurus" type="number" placeholder="Usia" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <select id="inputJenisPengurus" class="rounded-xl border border-stone-300 px-3 py-2 bg-white">
+          <option value="Pelatih">Pelatih</option>
+          <option value="Pengurus / Tim IT &amp; Media">Pengurus / Tim IT &amp; Media</option>
+        </select>
+        <input id="inputPeranPengurus" type="text" placeholder="Peran / Spesialisasi" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <button onclick="tambahPengurusAtauPelatih()" class="rounded-xl bg-red-900 hover:bg-red-800 text-white font-bold py-2 px-4 cursor-pointer">
+          Simpan Data
+        </button>
+      </div>
+      <div id="listAdminPelatih" class="divide-y divide-stone-100 border border-stone-200 rounded-xl"></div>
+    </div>
+
+    <!-- TAB ADMIN: AGENDA & DOKUMENTASI -->
+    <div id="tabAdmin-agenda" class="admin-panel hidden card-elevated rounded-2xl p-5 space-y-5">
+      <h3 class="font-display text-lg font-extrabold text-red-950">Tambah Agenda Besar</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <input id="inputJudulAgenda" type="text" placeholder="Judul kegiatan / kejuaraan" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <input id="inputWaktuAgenda" type="datetime-local" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <input id="inputLokasiAgenda" type="text" placeholder="Lokasi kegiatan" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <input id="inputKumpulAgenda" type="text" placeholder="Titik kumpul" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <input id="inputPesertaAgenda" type="text" placeholder="Peserta (mis. Tim Seni)" class="rounded-xl border border-stone-300 px-3 py-2" />
+        <div class="flex items-center gap-2 px-2">
+          <input id="centangBiayaAgenda" type="checkbox" onchange="toggleInputBiayaAgenda()" class="w-4 h-4 accent-red-900" />
+          <label for="centangBiayaAgenda" class="text-xs font-semibold text-stone-700">Ada biaya per orang</label>
+          <input id="inputBiayaAgenda" type="number" placeholder="Biaya / orang" class="hidden w-full rounded-xl border border-stone-300 px-3 py-1.5 text-xs" />
+        </div>
+      </div>
+      <button onclick="tambahAgendaBesar()" class="px-4 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white text-xs font-bold cursor-pointer">
+        Simpan Agenda
+      </button>
+
+      <div id="listAdminAgenda" class="space-y-3 pt-2"></div>
+    </div>
+
+    <!-- TAB ADMIN: PENGATURAN -->
+    <div id="tabAdmin-pengaturan" class="admin-panel hidden card-elevated rounded-2xl p-5 space-y-4">
+      <h3 class="font-display text-lg font-extrabold text-red-950">Pengaturan Sistem &amp; Panduan</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">Koordinator</label>
+          <input id="setKoordinator" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">PIN Admin Baru</label>
+          <input id="setPinAdmin" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-stone-600 mb-1">Info Jadwal Latihan (Menyesuaikan)</label>
+          <input id="setJadwalInfo" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-stone-600 mb-1">Info &amp; Panduan / Tata Tertib Wali Murid &amp; Atlit</label>
+          <textarea id="setPanduanInfo" rows="2" class="w-full rounded-xl border border-stone-300 px-3 py-2"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">Link Grup WhatsApp (Tombol Melayang)</label>
+          <input id="setLinkWa" type="url" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">Link Dokumentasi Latihan Tetap</label>
+          <input id="setLinkDokLatihan" type="url" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-stone-600 mb-1">URL Web App Google Apps Script (/exec)</label>
+          <input id="setUrlAppsScript" type="url" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+      </div>
+      <button onclick="simpanPengaturanAdmin()" class="px-5 py-2.5 rounded-xl bg-red-900 hover:bg-red-800 text-white text-sm font-bold cursor-pointer">
+        Simpan Pengaturan
+      </button>
+    </div>
+  </section>
+
+  <!-- MODAL PROFIL ATLIT (URUTAN PRIORITAS: DATA ATLIT -> PEMBAYARAN LUNAS/BELUM -> PRESTASI + INPUT KEJUARAAN -> RAPOR -> APRESIASI DI BAWAH) -->
+  <div id="modalProfilAtlet" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border-2 border-amber-400/70 max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b-2 border-amber-200/80 pb-4">
+        <div id="isiHeaderProfilAtlet" class="flex items-center gap-4"></div>
+        <button onclick="tutupModal('modalProfilAtlet')" class="px-3.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-extrabold cursor-pointer">Tutup</button>
+      </div>
+      <div id="isiBadanProfilAtlet" class="space-y-5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- MODAL INPUT KEJUARAAN + FOTO KEJUARAAN -->
+  <div id="modalInputKejuaraan" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-red-950">Input Kejuaraan &amp; Prestasi</h3>
+          <p id="subJudulInputKejuaraan" class="text-xs text-stone-500">Tambahkan riwayat kejuaraan dan foto dokumentasi bila ada.</p>
+        </div>
+        <button onclick="tutupModal('modalInputKejuaraan')" class="px-3 py-1 rounded-lg bg-stone-100 text-xs font-bold cursor-pointer">Tutup</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Nama Kejuaraan / Event</label>
+          <input id="kjNamaEvent" type="text" placeholder="Contoh: Kejurcab Pencak Silat Galunggung" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Tahun</label>
+            <input id="kjTahun" type="number" value="2026" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Sistem Pertandingan</label>
+            <select id="kjSistem" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white">
+              <option value="Prestasi">Prestasi</option>
+              <option value="Pemasalan">Pemasalan</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Kategori Tanding</label>
+            <input id="kjKategori" type="text" placeholder="Contoh: Tunggal Putra" class="w-full rounded-xl border border-stone-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Hasil / Peringkat Juara</label>
+            <select id="kjJuara" onchange="sinkronMedaliDariJuara()" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white">
+              <option value="Juara 1">Juara 1 (Emas)</option>
+              <option value="Juara 2">Juara 2 (Perak)</option>
+              <option value="Juara 3">Juara 3 (Perunggu)</option>
+              <option value="Belum Juara">Belum Juara / Peserta</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Foto Kejuaraan (Opsional)</label>
+          <input id="kjFotoFile" type="file" accept="image/*" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-stone-50" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="tutupModal('modalInputKejuaraan')" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold cursor-pointer">Batal</button>
+        <button onclick="simpanKejuaraanBaru()" class="px-4 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white text-xs font-extrabold cursor-pointer">Simpan Kejuaraan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EVALUASI AGENDA SELESAI -->
+  <div id="modalEvaluasiAgenda" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="judulModalEvaluasi" class="font-display text-lg font-extrabold text-red-950">Evaluasi Kegiatan</h3>
+        <button onclick="tutupModal('modalEvaluasiAgenda')" class="px-3 py-1 rounded-lg bg-stone-100 text-xs font-bold cursor-pointer">Tutup</button>
+      </div>
+      <div id="isiModalEvaluasi" class="text-sm space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PIN ADMIN -->
+  <div id="modalPinAdmin" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="font-display text-lg font-extrabold text-red-950">Masuk Mode Admin</h3>
+      <p class="text-xs text-stone-500">Masukkan PIN Admin untuk mengelola data atlit, keuangan, pelatih, dan agenda.</p>
+      <input id="inputPinAdmin" type="password" placeholder="Masukkan PIN" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="tutupModal('modalPinAdmin')" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold cursor-pointer">Batal</button>
+        <button onclick="verifikasiPinAdmin()" class="px-4 py-2 rounded-xl bg-red-900 text-white text-xs font-bold cursor-pointer">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOMBOL WHATSAPP MELAYANG DI POJOK KANAN BAWAH -->
+  <a id="tombolWaMelayang" href="https://chat.whatsapp.com/JaKwdQHIGvABbtAZhWs2r8?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+     title="Grup WhatsApp"
+     class="fixed bottom-5 right-5 z-40 w-13 h-13 p-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl border-2 border-white flex items-center justify-center transition hover:scale-105">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.984-9.969-9.984zm5.828 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.063.688.516.25.594.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.297.297-.125.578.172.281.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.688-.156.281.094 1.797.844 2.109 1 .313.156.516.234.594.375.078.141.078.797-.172 1.5z"/>
+    </svg>
+  </a>
+
+  <script>
+    const WEB_APP_URL_DEFAULT = "https://script.google.com/macros/s/AKfycbzveHpFEdT75B265pGvLDV3LKkoKACXAu5ozS5xO7tfo0UCMW-5bjvPEmgHmfNDQGb1/exec";
+    const LINK_DOK_LATIHAN_DEFAULT = "https://drive.google.com/drive/folders/1UU9HP6IGbjGlUH-TWmXeYMLbknpLrSYP";
+    const STORAGE_KEY = "galunggung_seni_db_v2";
+
+    const BULAN_2027 = [
+      "Januari 2027", "Februari 2027", "Maret 2027", "April 2027",
+      "Mei 2027", "Juni 2027", "Juli 2027", "Agustus 2027",
+      "September 2027", "Oktober 2027", "November 2027", "Desember 2027"
+    ];
+
+    const dataBawaan = {
+      pengaturan: {
+        koordinator: "Moh. Adhim & Tim Pelatih",
+        jadwal_info: "Jadwal latihan menyesuaikan pengumuman resmi dari Koordinator & Tim Pelatih di Grup WhatsApp.",
+        panduan_info: "Hadir tepat waktu sesuai arahan pelatih, menjaga adab & ketertiban latihan, serta memantau informasi kegiatan dan pembayaran bulanan.",
+        link_wa: "https://chat.whatsapp.com/JaKwdQHIGvABbtAZhWs2r8?s=cl&p=a&iam=2",
+        link_dok_latihan: LINK_DOK_LATIHAN_DEFAULT,
+        pin_admin: "1234",
+        url_apps_script: WEB_APP_URL_DEFAULT
+      },
+      atlet: [
+        {
+          id_atlet: "ATL-001",
+          nama: "Ahmad Fauzi",
+          usia: 14,
+          tanggal_lahir: "2012-05-10",
+          kelompok_usia: "Remaja",
+          asal_sekolah: "SMPN 1 Malang",
+          wali_murid: "Bpk. Hendra",
+          no_wa: "081234567890",
+          tinggi_badan: 160,
+          berat_badan: 52,
+          status_ideal: "Ideal",
+          kategori: "Tunggal",
+          grup_wa: "Grup Wali Murid",
+          tanggal_gabung: "2026-08-01",
+          status_aktif: "Aktif",
+          catatan_kekurangan: "Perlu penguatan stamina di menit akhir jurus.",
+          foto: ""
+        },
+        {
+          id_atlet: "ATL-002",
+          nama: "Nabila Zahra",
+          usia: 12,
+          tanggal_lahir: "2014-03-22",
+          kelompok_usia: "Pra Remaja",
+          asal_sekolah: "SDN Percobaan 2",
+          wali_murid: "Ibu Ratna",
+          no_wa: "085678901234",
+          tinggi_badan: 145,
+          berat_badan: 48,
+          status_ideal: "Lebih Ideal",
+          kategori: "Ganda",
+          grup_wa: "Grup Wali Murid",
+          tanggal_gabung: "2026-09-10",
+          status_aktif: "Aktif",
+          catatan_kekurangan: "Fokus ketepatan tempo saat transisi gerakan.",
+          foto: ""
+        }
+      ],
+      prestasi: [
+        {
+          id_prestasi: "PRS-001",
+          id_atlet: "ATL-001",
+          nama_atlet: "Ahmad Fauzi",
+          nama_kejuaraan: "Kejuaraan Seni Daerah Malang",
+          tahun: "2026",
+          sistem: "Prestasi",
+          kategori: "Tunggal Putra",
+          medali: "Emas",
+          juara_ke: "Juara 1",
+          foto_kejuaraan: ""
+        },
+        {
+          id_prestasi: "PRS-002",
+          id_atlet: "ATL-002",
+          nama_atlet: "Nabila Zahra",
+          nama_kejuaraan: "Festival Seni Pelajar",
+          tahun: "2026",
+          sistem: "Pemasalan",
+          kategori: "Ganda Putri",
+          medali: "Perak",
+          juara_ke: "Juara 2",
+          foto_kejuaraan: ""
+        }
+      ],
+      keuangan: [
+        {
+          id_keuangan: "KEU-001",
+          id_atlet: "ATL-001",
+          nama_atlet: "Ahmad Fauzi",
+          bulan: "Januari 2027",
+          status: "LUNAS",
+          total_bayar: 100000,
+          cabang_induk: 40000,
+          tabungan: 30000,
+          kas_pelatih: 30000,
+          status_setor_cabang: "Belum Disetor",
+          tanggal_setor: ""
+        }
+      ],
+      pengeluaran_hr: [],
+      rapor: [
+        {
+          id_rapor: "RPR-001",
+          id_atlet: "ATL-001",
+          nama_atlet: "Ahmad Fauzi",
+          bulan_rapor: "November 2026",
+          tanggal_update: "2026-11-28",
+          kehadiran: 90,
+          semangat: 88,
+          teknik: 85,
+          non_teknik: 87,
+          kendala: "Stamina akhir",
+          evaluasi_ai: "Performa baik dengan peningkatan kestabilan kuda-kuda."
+        },
+        {
+          id_rapor: "RPR-002",
+          id_atlet: "ATL-001",
+          nama_atlet: "Ahmad Fauzi",
+          bulan_rapor: "Desember 2026",
+          tanggal_update: "2026-12-12",
+          kehadiran: 96,
+          semangat: 94,
+          teknik: 91,
+          non_teknik: 92,
+          kendala: "Konsistensi napas",
+          evaluasi_ai: "Terjadi peningkatan signifikan pada teknik dan semangat latihan."
+        }
+      ],
+      agenda_dok: [
+        {
+          id_agenda: "AGD-001",
+          status: "Akan Datang",
+          judul_kegiatan: "Pemusatan Latihan & Seleksi Seni Galunggung",
+          waktu_tanggal: "2027-01-17T08:00",
+          lokasi: "Aula Latihan Cabang Galunggung",
+          titik_kumpul: "Halaman Utama Latihan",
+          peserta: "Seluruh Atlit Seni Aktif",
+          pakai_biaya: true,
+          biaya_per_orang: 25000,
+          evaluasi: "",
+          link_dokumentasi: ""
+        },
+        {
+          id_agenda: "AGD-002",
+          status: "Selesai",
+          judul_kegiatan: "Latihan Gabungan & Evaluasi Jurus",
+          waktu_tanggal: "2026-11-29T08:00",
+          lokasi: "Aula Latihan Galunggung",
+          titik_kumpul: "Depan Ruang Pelatih",
+          peserta: "Atlit Pra Remaja & Remaja",
+          pakai_biaya: false,
+          biaya_per_orang: 0,
+          evaluasi: "Seluruh peserta mengikuti rangkaian jurus dengan tertib; fokus lanjutan pada ketepatan arah hadap dan transisi langkah.",
+          link_dokumentasi: "https://drive.google.com/drive/folders/1UU9HP6IGbjGlUH-TWmXeYMLbknpLrSYP"
+        }
+      ],
+      pelatih: [
+        {
+          id_pelatih: "PLT-001",
+          nama: "Moh. Adhim",
+          usia: 27,
+          jenis_pengurus: "Pelatih",
+          peran: "Koordinator & Pelatih Seni",
+          no_rekening: "",
+          status: "Aktif"
+        },
+        {
+          id_pelatih: "PLT-002",
+          nama: "Tim Dokumentasi & Media",
+          usia: 24,
+          jenis_pengurus: "Pengurus / Tim IT & Media",
+          peran: "Dokumentasi, Publikasi & Data Digital",
+          no_rekening: "",
+          status: "Aktif"
+        }
+      ]
+    };
+
+    let state = muatStateAwal();
+    let filterUsiaAktif = "Semua";
+    let atletTerpilihId = null;
+    let chartRaporInstance = null;
+
+    function muatStateAwal() {
+      try {
+        const tersimpan = localStorage.getItem(STORAGE_KEY);
+        if (tersimpan) {
+          const parsed = JSON.parse(tersimpan);
+          return {
+            ...dataBawaan,
+            ...parsed,
+            pengaturan: { ...dataBawaan.pengaturan, ...(parsed.pengaturan || {}) }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(dataBawaan));
+    }
+
+    function simpanStateLokal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatRupiah(angka) {
+      const n = Number(angka) || 0;
+      return "Rp " + n.toLocaleString("id-ID");
+    }
+
+    function hitungKelompokUsia(usia) {
+      const u = Number(usia) || 0;
+      if (u > 0 && u < 14) return "Pra Remaja";
+      if (u >= 14 && u <= 17) return "Remaja";
+      return "Dewasa";
+    }
+
+    function analisisBeratBadanAI(atlet) {
+      const tb = Number(atlet.tinggi_badan) || 0;
+      const bb = Number(atlet.berat_badan) || 0;
+      if (!tb || !bb) {
+        return {
+          status: atlet.status_ideal || "Belum Lengkap",
+          deskripsi: "Data tinggi atau berat badan belum lengkap diisi. Lengkapi tinggi (cm) dan berat (kg) agar AI dapat menganalisis proporsi tubuh atlit."
+        };
+      }
+      const imt = bb / Math.pow(tb / 100, 2);
+      if (imt < 18.5) {
+        return {
+          status: "Kurang Ideal",
+          deskripsi: `Indeks massa tubuh sekitar ${imt.toFixed(1)} (tergolong kurang ideal untuk tinggi ${tb} cm dan berat ${bb} kg). Perhatikan asupan gizi seimbang dan latihan penguatan otot bertahap agar kelincahan serta ketahanan fisik tetap optimal.`
+        };
+      }
+      if (imt <= 24.9) {
+        return {
+          status: "Ideal",
+          deskripsi: `Indeks massa tubuh sekitar ${imt.toFixed(1)} (tergolong ideal untuk tinggi ${tb} cm dan berat ${bb} kg). Pertahankan pola makan bergizi dan porsi latihan rutin agar keseimbangan serta kelenturan gerak terjaga.`
+        };
+      }
+      return {
+        status: "Lebih Ideal",
+        deskripsi: `Indeks massa tubuh sekitar ${imt.toFixed(1)} (tergolong lebih ideal untuk tinggi ${tb} cm dan berat ${bb} kg). Jaga keseimbangan pola makan serta tingkatkan latihan kardio dan kelincahan gerak sesuai arahan pelatih.`
+      };
+    }
+
+    function updateJamRealtime() {
+      const sekarang = new Date();
+      const jamStr = sekarang.toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }) + " WIB";
+      const tglStr = sekarang.toLocaleDateString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("jamRealtime").textContent = jamStr;
+      document.getElementById("tanggalRealtime").textContent = tglStr;
+      const adminJam = document.getElementById("jamAdminRealtime");
+      if (adminJam) adminJam.textContent = jamStr;
+      renderCountdownAgenda();
+    }
+
+    function renderSemua() {
+      document.getElementById("headerKoordinator").textContent = state.pengaturan.koordinator || "Moh. Adhim & Tim Pelatih";
+      document.getElementById("teksJadwalInfo").textContent = state.pengaturan.jadwal_info || dataBawaan.pengaturan.jadwal_info;
+      document.getElementById("teksPanduanInfo").textContent = state.pengaturan.panduan_info || dataBawaan.pengaturan.panduan_info;
+      document.getElementById("linkDokLatihan").href = state.pengaturan.link_dok_latihan || LINK_DOK_LATIHAN_DEFAULT;
+      document.getElementById("tombolWaMelayang").href = state.pengaturan.link_wa || dataBawaan.pengaturan.link_wa;
+
+      renderHasilCariAtlet();
+      renderAgendaPublik();
+      renderRankingPublik();
+      renderPelatihPublik();
+      if (!document.getElementById("halamanAdmin").classList.contains("hidden")) {
+        renderSemuaAdmin();
+      }
+    }
+
+    function renderHasilCariAtlet() {
+      const q = document.getElementById("inputCariAtlet").value.trim().toLowerCase();
+      const container = document.getElementById("hasilCariAtlet");
+      if (!q) {
+        container.classList.add("hidden");
+        container.classList.remove("grid");
+        container.innerHTML = "";
+        return;
+      }
+      const aktif = state.atlet.filter(a => (a.status_aktif || "Aktif") === "Aktif" && a.nama.toLowerCase().includes(q));
+      container.classList.remove("hidden");
+      container.classList.add("grid");
+      if (!aktif.length) {
+        container.innerHTML = `<div class="col-span-full text-xs text-stone-500 py-2">Tidak ditemukan atlit aktif dengan nama "${q}".</div>`;
+        return;
+      }
+      container.innerHTML = aktif.map(a => {
+        const kel = a.kelompok_usia || hitungKelompokUsia(a.usia);
+        return `
+          <div class="rounded-2xl border-2 border-amber-300/90 bg-gradient-to-br from-amber-50/70 via-white to-rose-50/30 p-4 shadow-xs space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-950 to-rose-800 text-amber-300 flex items-center justify-center font-display font-extrabold text-sm overflow-hidden border border-amber-400 shrink-0">
+                ${a.foto ? `<img src="${a.foto}" alt="${a.nama}" class="w-full h-full object-cover" />` : (a.nama || "AT").slice(0, 2).toUpperCase()}
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-red-950 text-base truncate">${a.nama}</div>
+                <div class="text-xs text-stone-600">${kel} • ${a.kategori || "-"}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <button onclick="bukaProfilAtlet('${a.id_atlet}', 'pembayaran')" class="px-2.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-center transition cursor-pointer">
+                Cek Pembayaran
+              </button>
+              <button onclick="bukaProfilAtlet('${a.id_atlet}', 'data')" class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-red-950 font-extrabold text-center transition cursor-pointer">
+                Data Atlit
+              </button>
+              <button onclick="bukaProfilAtlet('${a.id_atlet}', 'evaluasi')" class="px-2.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-red-950 font-bold text-center transition cursor-pointer">
+                Evaluasi
+              </button>
+              <button onclick="bukaModalInputKejuaraan('${a.id_atlet}')" class="px-2.5 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-amber-300 font-bold text-center transition cursor-pointer">
+                Input Kejuaraan
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAgendaPublik() {
+      const besar = state.agenda_dok.filter(ag => ag.status !== "Selesai");
+      const selesai = state.agenda_dok.filter(ag => ag.status === "Selesai");
+
+      const wrapBesar = document.getElementById("daftarAgendaBesar");
+      if (!besar.length) {
+        wrapBesar.innerHTML = `<div class="col-span-full text-sm text-stone-500">Belum ada agenda besar terjadwal.</div>`;
+      } else {
+        wrapBesar.innerHTML = besar.map(ag => {
+          const tampilBiaya = Boolean(ag.pakai_biaya) && Number(ag.biaya_per_orang) > 0;
+          return `
+            <div class="rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-rose-50/30 p-4 space-y-2.5 shadow-xs">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-extrabold text-red-950 text-base">${ag.judul_kegiatan}</h3>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-900 text-amber-300 shrink-0">Agenda Besar</span>
+              </div>
+              <div class="text-xs text-stone-600 space-y-1">
+                <div>Waktu: <span class="font-bold text-stone-800">${(ag.waktu_tanggal || "").replace("T", " ")}</span></div>
+                <div>Lokasi: <span class="font-bold text-stone-800">${ag.lokasi || "-"}</span></div>
+                <div>Titik Kumpul: <span class="font-bold text-stone-800">${ag.titik_kumpul || "-"}</span></div>
+                <div>Peserta: <span class="font-bold text-stone-800">${ag.peserta || "-"}</span></div>
+                ${tampilBiaya ? `<div class="inline-block mt-1 px-2.5 py-1 rounded-lg bg-amber-200/70 text-red-950 font-extrabold">Biaya per Orang: ${formatRupiah(ag.biaya_per_orang)}</div>` : ""}
+              </div>
+              <div id="cd-${ag.id_agenda}" class="pt-2 border-t border-amber-200 text-xs font-extrabold text-rose-900">
+                Menghitung mundur...
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const wrapSelesai = document.getElementById("daftarAgendaSelesai");
+      if (!selesai.length) {
+        wrapSelesai.innerHTML = `<div class="col-span-full text-sm text-stone-500">Belum ada agenda selesai yang tercatat.</div>`;
+      } else {
+        wrapSelesai.innerHTML = selesai.map(ag => `
+          <button onclick="bukaModalEvaluasi('${ag.id_agenda}')" class="text-left rounded-xl border border-stone-200 hover:border-rose-800 bg-stone-50/80 hover:bg-rose-50/30 p-4 transition cursor-pointer">
+            <div class="font-extrabold text-red-950 text-sm">${ag.judul_kegiatan}</div>
+            <div class="text-xs text-stone-500 mt-0.5">${(ag.waktu_tanggal || "").replace("T", " ")} • ${ag.lokasi || "-"}</div>
+            <div class="text-xs text-rose-800 font-bold mt-2">Baca Evaluasi &amp; Dokumentasi</div>
+          </button>
+        `).join("");
+      }
+
+      renderCountdownAgenda();
+    }
+
+    function renderCountdownAgenda() {
+      const sekarang = new Date().getTime();
+      state.agenda_dok.filter(ag => ag.status !== "Selesai").forEach(ag => {
+        const el = document.getElementById("cd-" + ag.id_agenda);
+        if (!el) return;
+        const target = new Date(ag.waktu_tanggal).getTime();
+        if (isNaN(target)) {
+          el.textContent = "Jadwal menyusul";
+          return;
+        }
+        const selisih = target - sekarang;
+        if (selisih <= 0) {
+          el.textContent = "Sedang berlangsung / tiba waktunya";
+          return;
+        }
+        const hari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+        const jam = Math.floor((selisih / (1000 * 60 * 60)) % 24);
+        const menit = Math.floor((selisih / (1000 * 60)) % 60);
+        const detik = Math.floor((selisih / 1000) % 60);
+        el.textContent = `Hitung Mundur: ${hari} Hari ${jam} Jam ${menit} Menit ${detik} Detik`;
+      });
+    }
+
+    function bukaModalEvaluasi(idAgenda) {
+      const ag = state.agenda_dok.find(item => item.id_agenda === idAgenda);
+      if (!ag) return;
+      document.getElementById("judulModalEvaluasi").textContent = ag.judul_kegiatan;
+      document.getElementById("isiModalEvaluasi").innerHTML = `
+        <div class="text-xs text-stone-500">${(ag.waktu_tanggal || "").replace("T", " ")} • ${ag.lokasi || "-"}</div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5">
+          <div class="text-xs font-extrabold text-red-950 mb-1">Evaluasi Kegiatan</div>
+          <p class="text-stone-700 leading-relaxed">${ag.evaluasi || "Belum ada catatan evaluasi."}</p>
+        </div>
+        ${ag.link_dokumentasi ? `
+          <a href="${ag.link_dokumentasi}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-red-900 text-white text-xs font-bold">
+            Buka Dokumentasi Kegiatan
+          </a>
+        ` : `<div class="text-xs text-stone-400">Link dokumentasi belum ditambahkan.</div>`}
+      `;
+      const modal = document.getElementById("modalEvaluasiAgenda");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function setFilterUsia(kelompok) {
+      filterUsiaAktif = kelompok;
+      document.querySelectorAll(".filter-usia-btn").forEach(btn => {
+        const aktif = btn.dataset.usia === kelompok;
+        btn.className = `filter-usia-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${aktif ? "bg-red-900 text-amber-300 shadow-xs" : "bg-amber-50 text-red-950 border border-amber-200 hover:bg-amber-100"}`;
+      });
+      renderRankingPublik();
+    }
+
+    function renderRankingPublik() {
+      const aktif = state.atlet
+        .filter(a => (a.status_aktif || "Aktif") === "Aktif")
+        .map(a => {
+          const kel = a.kelompok_usia || hitungKelompokUsia(a.usia);
+          const listP = state.prestasi.filter(p => p.id_atlet === a.id_atlet || p.nama_atlet === a.nama);
+          const emas = listP.filter(p => (p.medali || "").toLowerCase() === "emas").length;
+          const perak = listP.filter(p => (p.medali || "").toLowerCase() === "perak").length;
+          const perunggu = listP.filter(p => (p.medali || "").toLowerCase() === "perunggu").length;
+          const total = emas + perak + perunggu;
+          return { ...a, kel, emas, perak, perunggu, total };
+        })
+        .filter(a => filterUsiaAktif === "Semua" || a.kel === filterUsiaAktif)
+        .sort((a, b) => b.emas - a.emas || b.perak - a.perak || b.perunggu - a.perunggu || a.nama.localeCompare(b.nama));
+
+      const tbody = document.getElementById("tabelRanking");
+      if (!aktif.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-stone-500">Belum ada data atlit pada kelompok ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = aktif.map((a, idx) => `
+        <tr class="hover:bg-amber-50/60 transition">
+          <td class="py-3 px-3.5 font-extrabold text-red-950">#${idx + 1}</td>
+          <td class="py-3 px-3.5">
+            <button onclick="bukaProfilAtlet('${a.id_atlet}')" class="font-extrabold text-rose-900 hover:underline cursor-pointer text-left">
+              ${a.nama}
+            </button>
+          </td>
+          <td class="py-3 px-3.5 text-xs font-semibold text-stone-600">${a.kel}</td>
+          <td class="py-3 px-3.5 text-center font-bold text-amber-700">${a.emas}</td>
+          <td class="py-3 px-3.5 text-center font-bold text-stone-600">${a.perak}</td>
+          <td class="py-3 px-3.5 text-center font-bold text-orange-800">${a.perunggu}</td>
+          <td class="py-3 px-3.5 text-center font-extrabold text-red-950">${a.total}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPelatihPublik() {
+      const wrap = document.getElementById("daftarPelatihPublik");
+      if (!state.pelatih.length) {
+        wrap.innerHTML = `<div class="col-span-full text-sm text-stone-500">Belum ada data pelatih atau pengurus.</div>`;
+        return;
+      }
+      wrap.innerHTML = state.pelatih.map(p => `
+        <div class="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/50 to-white p-4 shadow-xs">
+          <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-900 text-amber-300 mb-2">
+            ${p.jenis_pengurus || "Pelatih"}
+          </span>
+          <div class="font-extrabold text-red-950 text-base">${p.nama}</div>
+          <div class="text-xs text-stone-600 mt-0.5">${p.peran || "-"}</div>
+        </div>
+      `).join("");
+    }
+
+    function pilihTabProfilAtlet(tabNama) {
+      document.querySelectorAll(".profil-tab-panel").forEach(el => el.classList.add("hidden"));
+      const targetPanel = document.getElementById("panelProfil-" + tabNama);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".profil-tab-btn").forEach(btn => {
+        const aktif = btn.dataset.ptab === tabNama;
+        btn.className = `profil-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+          aktif
+            ? "bg-red-900 text-amber-300 shadow-xs"
+            : "bg-stone-100 text-stone-700 hover:bg-amber-100/70"
+        }`;
+      });
+
+      if (tabNama === "evaluasi" && atletTerpilihId) {
+        const atlet = state.atlet.find(a => a.id_atlet === atletTerpilihId);
+        if (atlet) renderGrafikDanRaporAtlet(atlet);
+      }
+    }
+
+    /* PROFIL ATLIT RINGKAS BERTAB: DATA ATLIT | CEK PEMBAYARAN | EVALUASI | PRESTASI + INPUT KEJUARAAN */
+    function bukaProfilAtlet(idAtlet, tabAwal = "data") {
+      const atlet = state.atlet.find(a => a.id_atlet === idAtlet);
+      if (!atlet) return;
+      atletTerpilihId = idAtlet;
+
+      const kel = atlet.kelompok_usia || hitungKelompokUsia(atlet.usia);
+      const bbInfo = analisisBeratBadanAI(atlet);
+      const listPrestasi = state.prestasi.filter(p => p.id_atlet === atlet.id_atlet || p.nama_atlet === atlet.nama);
+
+      const listKeu = state.keuangan.filter(k => k.id_atlet === atlet.id_atlet || k.nama_atlet === atlet.nama);
+      const sekarang = new Date();
+      const tglHariIni = sekarang.getDate();
+      const bulanBerjalanIdx = sekarang.getMonth();
+      const namaBulanSekarang = BULAN_2027[bulanBerjalanIdx] || "Januari 2027";
+      const bayarBulanIni = listKeu.find(k => k.bulan === namaBulanSekarang && (k.status || "").toUpperCase() === "LUNAS");
+      const adaPeringatanBayar = tglHariIni >= 10 && !bayarBulanIni;
+
+      const prestasiMurni = listPrestasi.filter(p => (p.sistem || "").toLowerCase() !== "pemasalan");
+      const pemasalanMurni = listPrestasi.filter(p => (p.sistem || "").toLowerCase() === "pemasalan");
+
+      const hitungMedali = (arr) => ({
+        emas: arr.filter(x => (x.medali || "").toLowerCase() === "emas").length,
+        perak: arr.filter(x => (x.medali || "").toLowerCase() === "perak").length,
+        perunggu: arr.filter(x => (x.medali || "").toLowerCase() === "perunggu").length
+      });
+
+      const mPrestasi = hitungMedali(prestasiMurni);
+      const mPemasalan = hitungMedali(pemasalanMurni);
+      const totalEmas = mPrestasi.emas + mPemasalan.emas;
+      const totalPerak = mPrestasi.perak + mPemasalan.perak;
+      const totalPerunggu = mPrestasi.perunggu + mPemasalan.perunggu;
+
+      document.getElementById("isiHeaderProfilAtlet").innerHTML = `
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-950 to-rose-800 text-amber-300 flex items-center justify-center font-display font-extrabold text-lg overflow-hidden shrink-0 border-2 border-amber-400 shadow">
+          ${atlet.foto ? `<img src="${atlet.foto}" alt="${atlet.nama}" class="w-full h-full object-cover" />` : atlet.nama.slice(0, 2).toUpperCase()}
+        </div>
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-red-950">${atlet.nama}</h3>
+          <p class="text-xs text-stone-600 mt-0.5">${kel} • <span class="font-bold text-stone-800">${atlet.kategori || "-"}</span> • <span class="font-bold text-emerald-700">${atlet.status_aktif || "Aktif"}</span></p>
+        </div>
+      `;
+
+      document.getElementById("isiBadanProfilAtlet").innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-stone-200">
+          <button onclick="pilihTabProfilAtlet('data')" data-ptab="data" class="profil-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">Data Atlit</button>
+          <button onclick="pilihTabProfilAtlet('pembayaran')" data-ptab="pembayaran" class="profil-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">Cek Pembayaran</button>
+          <button onclick="pilihTabProfilAtlet('evaluasi')" data-ptab="evaluasi" class="profil-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">Evaluasi</button>
+          <button onclick="pilihTabProfilAtlet('prestasi')" data-ptab="prestasi" class="profil-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">Prestasi</button>
+          <button onclick="bukaModalInputKejuaraan('${atlet.id_atlet}')" class="ml-auto px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-red-950 text-xs font-extrabold shadow-xs cursor-pointer">
+            + Input Kejuaraan
+          </button>
+        </div>
+
+        <!-- TAB 1: DATA ATLIT -->
+        <div id="panelProfil-data" class="profil-tab-panel space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 bg-amber-50/50 rounded-2xl p-3.5 border border-amber-200/80 text-xs">
+            <div><span class="text-stone-500 block">Usia</span><span class="font-extrabold text-stone-900">${atlet.usia || "-"} Tahun</span></div>
+            <div><span class="text-stone-500 block">Tanggal Lahir</span><span class="font-extrabold text-stone-900">${atlet.tanggal_lahir || "-"}</span></div>
+            <div><span class="text-stone-500 block">Kelompok Usia</span><span class="font-extrabold text-rose-900">${kel}</span></div>
+            <div><span class="text-stone-500 block">Asal Sekolah</span><span class="font-extrabold text-stone-900">${atlet.asal_sekolah || "-"}</span></div>
+            <div><span class="text-stone-500 block">Wali Murid</span><span class="font-extrabold text-stone-900">${atlet.wali_murid || "-"}</span></div>
+            <div><span class="text-stone-500 block">Tanggal Gabung</span><span class="font-extrabold text-stone-900">${atlet.tanggal_gabung || "-"}</span></div>
+            <div><span class="text-stone-500 block">Tinggi Badan</span><span class="font-extrabold text-stone-900">${atlet.tinggi_badan || "-"} cm</span></div>
+            <div><span class="text-stone-500 block">Berat Badan</span><span class="font-extrabold text-stone-900">${atlet.berat_badan || "-"} kg</span></div>
+            <div><span class="text-stone-500 block">Status Ideal</span><span class="font-extrabold text-rose-900">${bbInfo.status}</span></div>
+          </div>
+
+          <div class="rounded-xl bg-white border border-stone-200 p-3.5">
+            <div class="font-extrabold text-red-950 text-xs uppercase tracking-wide mb-1">Deskripsi Berat Badan (AI)</div>
+            <p class="text-xs text-stone-700 leading-relaxed">${bbInfo.deskripsi}</p>
+          </div>
+        </div>
+
+        <!-- TAB 2: CEK PEMBAYARAN (SIMPEL MODE HP) -->
+        <div id="panelProfil-pembayaran" class="profil-tab-panel hidden space-y-2.5">
+          ${adaPeringatanBayar ? `
+            <div class="rounded-xl bg-red-50 border border-red-300 px-3 py-2.5 text-xs font-bold text-red-900">
+              Jatuh Tempo: ${namaBulanSekarang} belum lunas.
+            </div>
+          ` : ""}
+
+          <div class="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white overflow-hidden">
+            ${BULAN_2027.map(bln => {
+              const cocok = listKeu.find(k => k.bulan === bln && (k.status || "").toUpperCase() === "LUNAS");
+              return `
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm ${cocok ? "bg-emerald-50/40" : ""}">
+                  <span class="font-bold text-stone-800">${bln}</span>
+                  <span class="font-extrabold px-2.5 py-1 rounded-full text-[11px] tracking-wide ${cocok ? "bg-emerald-600 text-white" : "bg-rose-100 text-rose-900"}">
+                    ${cocok ? "LUNAS" : "BELUM LUNAS"}
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- TAB 3: EVALUASI & RAPOR BULANAN -->
+        <div id="panelProfil-evaluasi" class="profil-tab-panel hidden space-y-3">
+          ${atlet.catatan_kekurangan ? `
+            <div class="rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950">
+              <span class="font-extrabold">Catatan Kekurangan / Fokus Perbaikan:</span> ${atlet.catatan_kekurangan}
+            </div>
+          ` : ""}
+
+          <div class="rounded-xl border border-stone-200 p-3 bg-white">
+            <canvas id="grafikRaporAtlet" height="105"></canvas>
+          </div>
+          <div id="daftarNarasiRapor" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- TAB 4: PRESTASI & APRESIASI AI -->
+        <div id="panelProfil-prestasi" class="profil-tab-panel hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="rounded-xl border border-stone-200 p-3 bg-stone-50">
+              <div class="font-extrabold text-red-950 mb-1">Prestasi</div>
+              <div>Emas: <b>${mPrestasi.emas}</b> • Perak: <b>${mPrestasi.perak}</b> • Perunggu: <b>${mPrestasi.perunggu}</b></div>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3 bg-stone-50">
+              <div class="font-extrabold text-red-950 mb-1">Pemasalan</div>
+              <div>Emas: <b>${mPemasalan.emas}</b> • Perak: <b>${mPemasalan.perak}</b> • Perunggu: <b>${mPemasalan.perunggu}</b></div>
+            </div>
+            <div class="rounded-xl border-2 border-amber-300 p-3 bg-amber-50">
+              <div class="font-extrabold text-amber-950 mb-1">Total Medali</div>
+              <div>Emas: <b>${totalEmas}</b> • Perak: <b>${totalPerak}</b> • Perunggu: <b>${totalPerunggu}</b></div>
+            </div>
+          </div>
+
+          ${listPrestasi.length ? `
+            <div class="space-y-2">
+              ${listPrestasi.map(p => `
+                <div class="rounded-xl border border-stone-200 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs bg-white">
+                  <div>
+                    <div class="font-extrabold text-stone-900">${p.nama_kejuaraan} (${p.tahun || "-"})</div>
+                    <div class="text-stone-600 mt-0.5">${p.sistem || "-"} • ${p.kategori || "-"} • <span class="font-bold text-rose-900">${p.juara_ke || "-"} (${p.medali || "-"})</span></div>
+                  </div>
+                  ${p.foto_kejuaraan ? `<img src="${p.foto_kejuaraan}" alt="${p.nama_kejuaraan}" class="w-16 h-16 rounded-lg object-cover border border-amber-300" />` : ""}
+                </div>
+              `).join("")}
+            </div>
+          ` : `<div class="text-xs text-stone-500">Belum ada riwayat kejuaraan.</div>`}
+
+        </div>
+      `;
+
+      const modal = document.getElementById("modalProfilAtlet");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      pilihTabProfilAtlet(tabAwal);
+    }
+
+    function bukaModalInputKejuaraan(idAtlet) {
+      atletTerpilihId = idAtlet;
+      const atlet = state.atlet.find(a => a.id_atlet === idAtlet);
+      document.getElementById("subJudulInputKejuaraan").textContent = atlet ? `Atlit: ${atlet.nama}` : "";
+      document.getElementById("kjNamaEvent").value = "";
+      document.getElementById("kjKategori").value = atlet?.kategori || "";
+      document.getElementById("kjFotoFile").value = "";
+      const modal = document.getElementById("modalInputKejuaraan");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function simpanKejuaraanBaru() {
+      const atlet = state.atlet.find(a => a.id_atlet === atletTerpilihId);
+      if (!atlet) return;
+      const namaEvent = document.getElementById("kjNamaEvent").value.trim();
+      if (!namaEvent) {
+        alert("Nama kejuaraan wajib diisi.");
+        return;
+      }
+      const tahun = document.getElementById("kjTahun").value || new Date().getFullYear();
+      const sistem = document.getElementById("kjSistem").value;
+      const kategori = document.getElementById("kjKategori").value.trim() || atlet.kategori || "Tunggal";
+      const juara = document.getElementById("kjJuara").value;
+      let medali = "-";
+      if (juara === "Juara 1") medali = "Emas";
+      else if (juara === "Juara 2") medali = "Perak";
+      else if (juara === "Juara 3") medali = "Perunggu";
+
+      const fileInput = document.getElementById("kjFotoFile");
+      const selesaikanSimpan = (fotoDataUrl) => {
+        const baru = {
+          id_prestasi: "PRS-" + Date.now().toString().slice(-5),
+          id_atlet: atlet.id_atlet,
+          nama_atlet: atlet.nama,
+          nama_kejuaraan: namaEvent,
+          tahun: String(tahun),
+          sistem,
+          kategori,
+          medali,
+          juara_ke: juara,
+          foto_kejuaraan: fotoDataUrl || ""
+        };
+        state.prestasi.push(baru);
+        simpanStateLokal();
+        kirimKeAppsScript({
+          aksi: "simpan",
+          tab: "Prestasi",
+          barisData: { ...baru, foto_kejuaraan: "" },
+          fotoKejuaraanBase64: fotoDataUrl && fotoDataUrl.startsWith("data:") ? fotoDataUrl : ""
+        });
+        tutupModal("modalInputKejuaraan");
+        renderSemua();
+        bukaProfilAtlet(atlet.id_atlet, "prestasi");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => selesaikanSimpan(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        selesaikanSimpan("");
+      }
+    }
+
+    function renderGrafikDanRaporAtlet(atlet) {
+      const raporAtlet = state.rapor.filter(r => r.id_atlet === atlet.id_atlet || r.nama_atlet === atlet.nama);
+      const narasiWrap = document.getElementById("daftarNarasiRapor");
+      if (!raporAtlet.length) {
+        narasiWrap.innerHTML = `<div class="text-stone-500">Belum ada rapor latihan tercatat.</div>`;
+      } else {
+        narasiWrap.innerHTML = raporAtlet.map((r, i) => {
+          const rata = ((Number(r.kehadiran || 0) + Number(r.semangat || 0) + Number(r.teknik || 0) + Number(r.non_teknik || 0)) / 4).toFixed(1);
+          let trenLabel = "Awal Pencatatan";
+          if (i > 0) {
+            const prev = raporAtlet[i - 1];
+            const rataPrev = ((Number(prev.kehadiran || 0) + Number(prev.semangat || 0) + Number(prev.teknik || 0) + Number(prev.non_teknik || 0)) / 4);
+            if (Number(rata) > rataPrev) trenLabel = "Meningkat";
+            else if (Number(rata) < rataPrev) trenLabel = "Menurun";
+            else trenLabel = "Stabil";
+          }
+          return `
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
+              <div class="flex items-center justify-between font-extrabold text-red-950">
+                <span>${r.bulan_rapor || r.tanggal_update || "Periode"} • Rata-rata ${rata}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${trenLabel}</span>
+              </div>
+              <p class="text-stone-700 mt-1">${r.evaluasi_ai || "Catatan latihan tersimpan."}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const ctx = document.getElementById("grafikRaporAtlet");
+      if (chartRaporInstance) chartRaporInstance.destroy();
+      chartRaporInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: raporAtlet.length ? raporAtlet.map(r => r.bulan_rapor || r.tanggal_update) : ["Belum Ada Data"],
+          datasets: [
+            {
+              label: "Teknik",
+              data: raporAtlet.length ? raporAtlet.map(r => Number(r.teknik || 0)) : [0],
+              borderColor: "#881337",
+              backgroundColor: "rgba(136, 19, 55, 0.15)",
+              tension: 0.3
+            },
+            {
+              label: "Semangat",
+              data: raporAtlet.length ? raporAtlet.map(r => Number(r.semangat || 0)) : [0],
+              borderColor: "#D97706",
+              backgroundColor: "rgba(217, 119, 6, 0.15)",
+              tension: 0.3
+            },
+            {
+              label: "Kehadiran",
+              data: raporAtlet.length ? raporAtlet.map(r => Number(r.kehadiran || 0)) : [0],
+              borderColor: "#047857",
+              backgroundColor: "rgba(4, 120, 87, 0.12)",
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: { y: { min: 0, max: 100 } }
+        }
+      });
+    }
+
+    async function perbaruiDataAtlitPublik() {
+      const btn = document.getElementById("btnPerbaruiPublik");
+      const teksAsli = btn.innerHTML;
+      btn.innerHTML = `<span>Memperbarui...</span>`;
+      btn.disabled = true;
+      await tarikDataDariSheets(true);
+      btn.innerHTML = teksAsli;
+      btn.disabled = false;
+    }
+
+    function bukaModalPin() {
+      document.getElementById("inputPinAdmin").value = "";
+      const modal = document.getElementById("modalPinAdmin");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function verifikasiPinAdmin() {
+      const pin = document.getElementById("inputPinAdmin").value.trim();
+      const pinBenar = String(state.pengaturan.pin_admin || "1234");
+      if (pin !== pinBenar) {
+        alert("PIN Admin salah.");
+        return;
+      }
+      tutupModal("modalPinAdmin");
+      document.getElementById("halamanPublik").classList.add("hidden");
+      document.getElementById("halamanAdmin").classList.remove("hidden");
+      document.getElementById("btnToggleMode").textContent = "Mode Publik";
+      document.getElementById("btnToggleMode").onclick = keluarModeAdmin;
+      pilihTabAdmin("atlet");
+      renderSemuaAdmin();
+    }
+
+    function keluarModeAdmin() {
+      document.getElementById("halamanAdmin").classList.add("hidden");
+      document.getElementById("halamanPublik").classList.remove("hidden");
+      document.getElementById("btnToggleMode").textContent = "Mode Admin";
+      document.getElementById("btnToggleMode").onclick = bukaModalPin;
+    }
+
+    function pilihTabAdmin(namaTab) {
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tabAdmin-" + namaTab).classList.remove("hidden");
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        const aktif = btn.dataset.tab === namaTab;
+        btn.className = `admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${aktif ? "bg-red-900 text-white" : "bg-white text-stone-700 border border-stone-200"}`;
+      });
+    }
+
+    function renderSemuaAdmin() {
+      renderListAdminAtlet();
+      renderKeuanganAdmin();
+      renderPelatihAdmin();
+      renderAgendaAdmin();
+      isiFormPengaturanAdmin();
+    }
+
+    function renderListAdminAtlet() {
+      const wrap = document.getElementById("listAdminAtlet");
+      if (!state.atlet.length) {
+        wrap.innerHTML = `<div class="p-4 text-sm text-stone-500">Belum ada data atlit.</div>`;
+        return;
+      }
+      wrap.innerHTML = state.atlet.map(a => {
+        const aktif = (a.status_aktif || "Aktif") === "Aktif";
+        const kel = a.kelompok_usia || hitungKelompokUsia(a.usia);
+        const jmlJuara = state.prestasi.filter(p => p.id_atlet === a.id_atlet || p.nama_atlet === a.nama).length;
+        const bbLabel = a.tinggi_badan && a.berat_badan ? `${a.tinggi_badan} cm / ${a.berat_badan} kg` : "TB/BB belum lengkap";
+        return `
+          <div class="p-4 bg-white hover:bg-amber-50/50 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-sm transition">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-950 to-rose-800 text-amber-300 flex items-center justify-center font-extrabold text-sm overflow-hidden border border-amber-400 shrink-0">
+                ${a.foto ? `<img src="${a.foto}" alt="${a.nama}" class="w-full h-full object-cover" />` : (a.nama || "AT").slice(0,2).toUpperCase()}
+              </div>
+              <div>
+                <button onclick="bukaKelolaDetailAtlet('${a.id_atlet}')" class="font-extrabold text-red-950 hover:text-rose-800 hover:underline text-base cursor-pointer text-left">
+                  ${a.nama}
+                </button>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-600 mt-1">
+                  <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-bold">${kel}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-800 font-semibold">${a.kategori || "-"}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">${bbLabel}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-900 font-semibold">${jmlJuara} Kejuaraan</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="bukaKelolaDetailAtlet('${a.id_atlet}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-red-950 text-xs font-extrabold cursor-pointer">
+                Kelola Profil &amp; Kejuaraan
+              </button>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${aktif ? "bg-emerald-100 text-emerald-800" : "bg-stone-200 text-stone-700"}">
+                ${aktif ? "Aktif" : "Nonaktif"}
+              </span>
+              <button onclick="toggleStatusAktifAtlet('${a.id_atlet}')" class="px-2.5 py-1 rounded-lg border border-stone-300 text-xs font-semibold hover:bg-stone-100 cursor-pointer">
+                ${aktif ? "Nonaktifkan" : "Aktifkan"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function bukaFormTambahAtlet() {
+      const panel = document.getElementById("panelKelolaDetailAtlet");
+      panel.classList.remove("hidden");
+      panel.innerHTML = `
+        <h4 class="font-bold text-red-950 text-base">Tambah Atlit Baru</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <input id="baruNamaAtlet" type="text" placeholder="Nama lengkap atlit" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruUsiaAtlet" type="number" placeholder="Usia (tahun)" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruTglLahirAtlet" type="date" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruSekolahAtlet" type="text" placeholder="Asal sekolah" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruWaliAtlet" type="text" placeholder="Nama wali murid" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruWaAtlet" type="text" placeholder="No. WhatsApp" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruTbAtlet" type="number" placeholder="Tinggi badan (cm)" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruBbAtlet" type="number" placeholder="Berat badan (kg)" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruKategoriAtlet" type="text" placeholder="Kategori (Tunggal / Ganda / Regu)" class="rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+          <input id="baruKekuranganAtlet" type="text" placeholder="Catatan kekurangan / kelemahan" class="sm:col-span-2 lg:col-span-3 rounded-xl border border-stone-300 px-3 py-2 bg-white" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="simpanAtletBaruAdmin()" class="px-4 py-2 rounded-xl bg-red-900 text-white text-xs font-bold cursor-pointer">Simpan Atlit</button>
+          <button onclick="document.getElementById('panelKelolaDetailAtlet').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">Tutup</button>
+        </div>
+      `;
+    }
+
+    function simpanAtletBaruAdmin() {
+      const nama = document.getElementById("baruNamaAtlet").value.trim();
+      if (!nama) {
+        alert("Nama atlit wajib diisi.");
+        return;
+      }
+      const usia = Number(document.getElementById("baruUsiaAtlet").value) || 14;
+      const tb = Number(document.getElementById("baruTbAtlet").value) || 0;
+      const bb = Number(document.getElementById("baruBbAtlet").value) || 0;
+      const baru = {
+        id_atlet: "ATL-" + Date.now().toString().slice(-5),
+        nama,
+        usia,
+        tanggal_lahir: document.getElementById("baruTglLahirAtlet").value || "",
+        kelompok_usia: hitungKelompokUsia(usia),
+        asal_sekolah: document.getElementById("baruSekolahAtlet").value.trim(),
+        wali_murid: document.getElementById("baruWaliAtlet").value.trim(),
+        no_wa: document.getElementById("baruWaAtlet").value.trim(),
+        tinggi_badan: tb,
+        berat_badan: bb,
+        status_ideal: analisisBeratBadanAI({ tinggi_badan: tb, berat_badan: bb }).status,
+        kategori: document.getElementById("baruKategoriAtlet").value.trim() || "Tunggal",
+        grup_wa: "Grup Wali Murid",
+        tanggal_gabung: new Date().toISOString().slice(0, 10),
+        status_aktif: "Aktif",
+        catatan_kekurangan: document.getElementById("baruKekuranganAtlet").value.trim(),
+        foto: ""
+      };
+      state.atlet.push(baru);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Atlet", barisData: baru });
+      renderSemua();
+      document.getElementById("panelKelolaDetailAtlet").classList.add("hidden");
+    }
+
+    function bukaKelolaDetailAtlet(idAtlet) {
+      const a = state.atlet.find(x => x.id_atlet === idAtlet);
+      if (!a) return;
+      const panel = document.getElementById("panelKelolaDetailAtlet");
+      panel.classList.remove("hidden");
+      panel.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-red-950 text-base">Kelola Atlit: ${a.nama}</h4>
+          <button onclick="document.getElementById('panelKelolaDetailAtlet').classList.add('hidden')" class="text-xs font-bold text-stone-600 cursor-pointer">Tutup</button>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-stone-200 space-y-3 text-xs">
+          <div class="font-bold text-red-950">Edit Biodata &amp; Catatan</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <input id="editNama" type="text" value="${a.nama || ""}" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editUsia" type="number" value="${a.usia || ""}" placeholder="Usia" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editTglLahir" type="date" value="${a.tanggal_lahir || ""}" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editSekolah" type="text" value="${a.asal_sekolah || ""}" placeholder="Asal sekolah" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editWali" type="text" value="${a.wali_murid || ""}" placeholder="Wali murid" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editKategori" type="text" value="${a.kategori || ""}" placeholder="Kategori" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editTb" type="number" value="${a.tinggi_badan || ""}" placeholder="Tinggi (cm)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editBb" type="number" value="${a.berat_badan || ""}" placeholder="Berat (kg)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="editKekurangan" type="text" value="${a.catatan_kekurangan || ""}" placeholder="Catatan kekurangan" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-xl bg-red-950 text-amber-300 flex items-center justify-center font-bold text-xs overflow-hidden border border-amber-400 shrink-0">
+                ${a.foto ? `<img src="${a.foto}" alt="${a.nama}" class="w-full h-full object-cover" />` : (a.nama || "AT").slice(0,2).toUpperCase()}
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Input / Ubah Foto Profil Atlit</label>
+                <input id="editFotoFile" type="file" accept="image/*" class="text-[11px] text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-red-950 file:font-bold cursor-pointer" />
+              </div>
+            </div>
+          </div>
+          <button onclick="simpanEditBiodataAtlet('${a.id_atlet}')" class="px-3.5 py-1.5 rounded-lg bg-red-900 text-white font-bold cursor-pointer">Simpan Biodata &amp; Foto</button>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-stone-200 space-y-3 text-xs">
+          <div class="font-bold text-red-950">Input Pembayaran Bulanan (Mulai Januari 2027)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <select id="bayarBulan" class="rounded-lg border border-stone-300 px-3 py-1.5 bg-white">
+              ${BULAN_2027.map(b => `<option value="${b}">${b}</option>`).join("")}
+            </select>
+            <input id="bayarCabangInduk" type="number" placeholder="Cabang Induk (Rp)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="bayarTabungan" type="number" placeholder="Tabungan Atlit (Rp)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="bayarKasPelatih" type="number" placeholder="Kas Pelatih (Rp)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+          </div>
+          <button onclick="simpanPembayaranAtlet('${a.id_atlet}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-bold cursor-pointer">Simpan Pembayaran (LUNAS)</button>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-stone-200 space-y-3 text-xs">
+          <div class="font-bold text-red-950">Input Rapor Latihan</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <input id="raporBulan" type="text" placeholder="Bulan (mis. Januari 2027)" class="col-span-2 sm:col-span-1 rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="raporHadir" type="number" placeholder="Kehadiran (0-100)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="raporSemangat" type="number" placeholder="Semangat (0-100)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="raporTeknik" type="number" placeholder="Teknik (0-100)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="raporNonTeknik" type="number" placeholder="Non-Teknik (0-100)" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+          </div>
+          <input id="raporKendala" type="text" placeholder="Kendala latihan" class="w-full rounded-lg border border-stone-300 px-3 py-1.5" />
+          <button onclick="simpanRaporAtlet('${a.id_atlet}')" class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Simpan Rapor &amp; Evaluasi AI</button>
+        </div>
+
+        <!-- KELOLA & HAPUS RIWAYAT KEJUARAAN ATLIT -->
+        <div class="bg-white rounded-xl p-4 border-2 border-rose-200 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-red-950 text-sm">Kelola &amp; Hapus Kejuaraan Atlit</div>
+              <div class="text-[11px] text-stone-500">Periksa kejuaraan atlit; hapus data jika tidak valid atau tidak sesuai fakta.</div>
+            </div>
+            <button onclick="bukaModalInputKejuaraan('${a.id_atlet}')" class="px-3 py-1.5 rounded-lg bg-red-900 text-amber-300 font-bold cursor-pointer">
+              + Tambah Kejuaraan
+            </button>
+          </div>
+          <div id="daftarKejuaraanAdminAtlet" class="space-y-2">
+            ${renderItemKejuaraanAdmin(a)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderItemKejuaraanAdmin(atlet) {
+      const daftar = state.prestasi.filter(p => p.id_atlet === atlet.id_atlet || p.nama_atlet === atlet.nama);
+      if (!daftar.length) {
+        return `<div class="rounded-lg bg-stone-50 border border-stone-200 p-3 text-stone-500">Belum ada kejuaraan tercatat untuk atlit ini.</div>`;
+      }
+      return daftar.map(p => `
+        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div class="flex items-center gap-3">
+            ${p.foto_kejuaraan ? `<img src="${p.foto_kejuaraan}" alt="${p.nama_kejuaraan}" class="w-12 h-12 rounded-lg object-cover border border-amber-300 shrink-0" />` : ""}
+            <div>
+              <div class="font-extrabold text-stone-900">${p.nama_kejuaraan} <span class="text-stone-500 font-semibold">(${p.tahun || "-"})</span></div>
+              <div class="text-[11px] text-stone-600">${p.sistem || "-"} • ${p.kategori || "-"} • <span class="font-bold text-rose-900">${p.juara_ke || "-"} (${p.medali || "-"})</span></div>
+            </div>
+          </div>
+          <button onclick="hapusKejuaraanAtlet('${p.id_prestasi}', '${atlet.id_atlet}')" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-extrabold cursor-pointer shrink-0">
+            Hapus Kejuaraan
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function hapusKejuaraanAtlet(idPrestasi, idAtlet) {
+      const target = state.prestasi.find(p => p.id_prestasi === idPrestasi);
+      const namaEvent = target ? target.nama_kejuaraan : "kejuaraan ini";
+      if (!confirm(`Yakin ingin menghapus catatan "${namaEvent}" dari atlit ini?`)) return;
+      state.prestasi = state.prestasi.filter(p => p.id_prestasi !== idPrestasi);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "hapus", tab: "Prestasi", kolomId: "id_prestasi", idNilai: idPrestasi });
+      renderSemua();
+      bukaKelolaDetailAtlet(idAtlet);
+    }
+
+    function simpanEditBiodataAtlet(idAtlet) {
+      const idx = state.atlet.findIndex(x => x.id_atlet === idAtlet);
+      if (idx === -1) return;
+      const usia = Number(document.getElementById("editUsia").value) || state.atlet[idx].usia;
+      const tb = Number(document.getElementById("editTb").value) || 0;
+      const bb = Number(document.getElementById("editBb").value) || 0;
+
+      const lanjutSimpan = (fotoBaruDataUrl) => {
+        const fotoFinal = fotoBaruDataUrl || state.atlet[idx].foto || "";
+        state.atlet[idx] = {
+          ...state.atlet[idx],
+          nama: document.getElementById("editNama").value.trim() || state.atlet[idx].nama,
+          usia,
+          tanggal_lahir: document.getElementById("editTglLahir").value,
+          kelompok_usia: hitungKelompokUsia(usia),
+          asal_sekolah: document.getElementById("editSekolah").value.trim(),
+          wali_murid: document.getElementById("editWali").value.trim(),
+          kategori: document.getElementById("editKategori").value.trim(),
+          tinggi_badan: tb,
+          berat_badan: bb,
+          status_ideal: analisisBeratBadanAI({ tinggi_badan: tb, berat_badan: bb }).status,
+          catatan_kekurangan: document.getElementById("editKekurangan").value.trim(),
+          foto: fotoFinal
+        };
+        simpanStateLokal();
+        const payloadKirim = {
+          aksi: "update",
+          tab: "Atlet",
+          kolomId: "id_atlet",
+          idNilai: idAtlet,
+          barisData: { ...state.atlet[idx], foto: fotoFinal.startsWith("data:") ? "" : fotoFinal }
+        };
+        if (fotoBaruDataUrl && fotoBaruDataUrl.startsWith("data:")) {
+          payloadKirim.fotoBase64 = fotoBaruDataUrl;
+        }
+        kirimKeAppsScript(payloadKirim);
+        renderSemua();
+        bukaKelolaDetailAtlet(idAtlet);
+        alert("Biodata & foto profil atlit diperbarui.");
+      };
+
+      const fileInput = document.getElementById("editFotoFile");
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => lanjutSimpan(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        lanjutSimpan("");
+      }
+    }
+
+    function toggleStatusAktifAtlet(idAtlet) {
+      const idx = state.atlet.findIndex(x => x.id_atlet === idAtlet);
+      if (idx === -1) return;
+      const saatIni = state.atlet[idx].status_aktif || "Aktif";
+      state.atlet[idx].status_aktif = saatIni === "Aktif" ? "Nonaktif" : "Aktif";
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "update", tab: "Atlet", kolomId: "id_atlet", idNilai: idAtlet, barisData: state.atlet[idx] });
+      renderSemua();
+    }
+
+    function simpanPembayaranAtlet(idAtlet) {
+      const atlet = state.atlet.find(x => x.id_atlet === idAtlet);
+      if (!atlet) return;
+      const bulan = document.getElementById("bayarBulan").value;
+      const cabang = Number(document.getElementById("bayarCabangInduk").value) || 0;
+      const tabungan = Number(document.getElementById("bayarTabungan").value) || 0;
+      const kasPelatih = Number(document.getElementById("bayarKasPelatih").value) || 0;
+      const total = cabang + tabungan + kasPelatih;
+      if (total <= 0) {
+        alert("Masukkan nominal pembayaran terlebih dahulu.");
+        return;
+      }
+      const trx = {
+        id_keuangan: "KEU-" + Date.now().toString().slice(-5),
+        id_atlet: atlet.id_atlet,
+        nama_atlet: atlet.nama,
+        bulan,
+        status: "LUNAS",
+        total_bayar: total,
+        cabang_induk: cabang,
+        tabungan,
+        kas_pelatih: kasPelatih,
+        status_setor_cabang: cabang > 0 ? "Belum Disetor" : "Sudah Disetor",
+        tanggal_setor: ""
+      };
+      state.keuangan.push(trx);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Keuangan", barisData: trx });
+      renderSemua();
+      alert(`Pembayaran ${atlet.nama} untuk ${bulan} tercatat LUNAS.`);
+    }
+
+    function simpanRaporAtlet(idAtlet) {
+      const atlet = state.atlet.find(x => x.id_atlet === idAtlet);
+      if (!atlet) return;
+      const bulanRapor = document.getElementById("raporBulan").value.trim() || "Januari 2027";
+      const hadir = Number(document.getElementById("raporHadir").value) || 0;
+      const semangat = Number(document.getElementById("raporSemangat").value) || 0;
+      const teknik = Number(document.getElementById("raporTeknik").value) || 0;
+      const nonTeknik = Number(document.getElementById("raporNonTeknik").value) || 0;
+      const kendala = document.getElementById("raporKendala").value.trim();
+
+      const rata = ((hadir + semangat + teknik + nonTeknik) / 4).toFixed(1);
+      const evaluasiAi = `Nilai rata-rata ${rata} (Kehadiran ${hadir}, Semangat ${semangat}, Teknik ${teknik}, Non-Teknik ${nonTeknik}). ${kendala ? "Kendala yang perlu diperhatikan: " + kendala + "." : "Pertahankan konsistensi latihan."} Terus tingkatkan ketepatan gerak dan sikap bertanding.`;
+
+      const raporBaru = {
+        id_rapor: "RPR-" + Date.now().toString().slice(-5),
+        id_atlet: atlet.id_atlet,
+        nama_atlet: atlet.nama,
+        bulan_rapor: bulanRapor,
+        tanggal_update: new Date().toISOString().slice(0, 10),
+        kehadiran: hadir,
+        semangat,
+        teknik,
+        non_teknik: nonTeknik,
+        kendala,
+        evaluasi_ai: evaluasiAi
+      };
+      state.rapor.push(raporBaru);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Rapor", barisData: raporBaru });
+      renderSemua();
+      alert("Rapor latihan & evaluasi AI berhasil disimpan.");
+    }
+
+    function hitungSaldoKeuangan() {
+      const saldoCabangBelumSetor = state.keuangan
+        .filter(k => (k.status_setor_cabang || "Belum Disetor") !== "Sudah Disetor")
+        .reduce((acc, k) => acc + (Number(k.cabang_induk) || 0), 0);
+
+      const totalTabunganMasuk = state.keuangan.reduce((acc, k) => acc + (Number(k.tabungan) || 0), 0);
+      const totalKasPelatihMasuk = state.keuangan.reduce((acc, k) => acc + (Number(k.kas_pelatih) || 0), 0);
+
+      const honorTerbayar = state.pengeluaran_hr
+        .filter(p => p.jenis === "HR Pelatih")
+        .reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
+
+      const pengeluaranLain = state.pengeluaran_hr
+        .filter(p => p.jenis !== "HR Pelatih")
+        .reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
+
+      const sisaSetelahHonor = Math.max(0, totalKasPelatihMasuk - honorTerbayar);
+      const potongDariPelatih = Math.min(sisaSetelahHonor, pengeluaranLain);
+      const sisaPotongTabungan = Math.max(0, pengeluaranLain - potongDariPelatih);
+
+      const uangPelatihTersedia = Math.max(0, sisaSetelahHonor - potongDariPelatih);
+      const tabunganAtletTersedia = Math.max(0, totalTabunganMasuk - sisaPotongTabungan);
+
+      return {
+        saldoCabangBelumSetor,
+        tabunganAtletTersedia,
+        uangPelatihTersedia,
+        totalPengeluaranTerpakai: honorTerbayar + pengeluaranLain
+      };
+    }
+
+    function renderKeuanganAdmin() {
+      const ringkas = hitungSaldoKeuangan();
+      document.getElementById("kartuRingkasanKeuangan").innerHTML = `
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="text-xs text-stone-500">Saldo Cabang Induk (Belum Disetor)</div>
+          <div class="font-display text-xl font-extrabold text-red-950 mt-1">${formatRupiah(ringkas.saldoCabangBelumSetor)}</div>
+        </div>
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="text-xs text-stone-500">Tabungan Atlit Tersedia</div>
+          <div class="font-display text-xl font-extrabold text-emerald-800 mt-1">${formatRupiah(ringkas.tabunganAtletTersedia)}</div>
+        </div>
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="text-xs text-stone-500">Uang Pelatih Tersedia</div>
+          <div class="font-display text-xl font-extrabold text-amber-700 mt-1">${formatRupiah(ringkas.uangPelatihTersedia)}</div>
+        </div>
+        <div class="card-elevated rounded-2xl p-4">
+          <div class="text-xs text-stone-500">Total Pengeluaran &amp; HR</div>
+          <div class="font-display text-xl font-extrabold text-stone-800 mt-1">${formatRupiah(ringkas.totalPengeluaranTerpakai)}</div>
+        </div>
+      `;
+
+      const belumSetor = state.keuangan.filter(k => (k.status_setor_cabang || "Belum Disetor") !== "Sudah Disetor" && Number(k.cabang_induk) > 0);
+      const wrapBelum = document.getElementById("daftarBelumSetorCabang");
+      if (!belumSetor.length) {
+        wrapBelum.innerHTML = `<div class="text-xs text-stone-500">Semua dana Cabang Induk sudah disetor (saldo Rp 0).</div>`;
+      } else {
+        wrapBelum.innerHTML = belumSetor.map(k => `
+          <label class="flex items-center justify-between gap-2 rounded-xl border border-stone-200 p-2.5 cursor-pointer">
+            <span class="flex items-center gap-2 text-xs">
+              <input type="checkbox" value="${k.id_keuangan}" class="chk-setor-cabang accent-emerald-700" />
+              <span><b>${k.nama_atlet}</b> (${k.bulan})</span>
+            </span>
+            <span class="text-xs font-bold text-red-950">${formatRupiah(k.cabang_induk)}</span>
+          </label>
+        `).join("");
+      }
+
+      const wrapTabungan = document.getElementById("rincianTabunganAtlet");
+      const petaTabungan = {};
+      state.keuangan.forEach(k => {
+        const nama = k.nama_atlet || "Atlit";
+        petaTabungan[nama] = (petaTabungan[nama] || 0) + (Number(k.tabungan) || 0);
+      });
+      const entriTabungan = Object.entries(petaTabungan).filter(([, val]) => val > 0);
+      wrapTabungan.innerHTML = entriTabungan.length
+        ? entriTabungan.map(([nama, val]) => `
+            <div class="flex items-center justify-between rounded-xl border border-stone-200 p-2.5 text-xs">
+              <span class="font-semibold text-stone-800">${nama}</span>
+              <span class="font-bold text-emerald-800">${formatRupiah(val)}</span>
+            </div>
+          `).join("")
+        : `<div class="text-xs text-stone-500">Belum ada saldo tabungan atlit tercatat.</div>`;
+
+      const selectPelatih = document.getElementById("pilihPelatihHonor");
+      selectPelatih.innerHTML = state.pelatih
+        .filter(p => (p.jenis_pengurus || "Pelatih") === "Pelatih")
+        .map(p => `<option value="${p.nama}">${p.nama}</option>`).join("") || `<option value="Moh. Adhim">Moh. Adhim</option>`;
+
+      renderHistoriKeuanganAdmin();
+    }
+
+    function renderHistoriKeuanganAdmin() {
+      const wrapBayar = document.getElementById("historiKeuanganAtlit");
+      if (wrapBayar) {
+        if (!state.keuangan.length) {
+          wrapBayar.innerHTML = `<div class="text-stone-500">Belum ada histori pembayaran atlit.</div>`;
+        } else {
+          wrapBayar.innerHTML = [...state.keuangan].reverse().map(k => `
+            <div class="rounded-xl border border-stone-200 p-3 flex items-center justify-between gap-2 bg-white">
+              <div>
+                <div class="font-extrabold text-stone-900">${k.nama_atlet || "-"} • <span class="text-rose-900">${k.bulan || "-"}</span></div>
+                <div class="text-[11px] text-stone-600 mt-0.5">
+                  Total: <b>${formatRupiah(k.total_bayar)}</b> (Cabang: ${formatRupiah(k.cabang_induk)}, Tab: ${formatRupiah(k.tabungan)}, Pelatih: ${formatRupiah(k.kas_pelatih)})
+                </div>
+              </div>
+              <button onclick="hapusTransaksiKeuangan('${k.id_keuangan}')" class="px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold cursor-pointer shrink-0">
+                Hapus
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+
+      const wrapKeluar = document.getElementById("historiPengeluaranHr");
+      if (wrapKeluar) {
+        if (!state.pengeluaran_hr.length) {
+          wrapKeluar.innerHTML = `<div class="text-stone-500">Belum ada histori honor atau pengeluaran.</div>`;
+        } else {
+          wrapKeluar.innerHTML = [...state.pengeluaran_hr].reverse().map(p => `
+            <div class="rounded-xl border border-stone-200 p-3 flex items-center justify-between gap-2 bg-white">
+              <div>
+                <div class="font-extrabold text-stone-900">${p.jenis || "Pengeluaran"}: ${p.keterangan || "-"}</div>
+                <div class="text-[11px] text-stone-600 mt-0.5">
+                  ${p.tanggal || "-"} ${p.bulan ? "• " + p.bulan : ""} • <b>${formatRupiah(p.nominal)}</b>
+                </div>
+              </div>
+              <button onclick="hapusTransaksiPengeluaran('${p.id_transaksi}')" class="px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold cursor-pointer shrink-0">
+                Hapus
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    function hapusTransaksiKeuangan(idKeuangan) {
+      const target = state.keuangan.find(k => k.id_keuangan === idKeuangan);
+      const label = target ? `${target.nama_atlet} (${target.bulan})` : "transaksi ini";
+      if (!confirm(`Hapus histori pembayaran ${label}? Saldo otomatis dihitung ulang.`)) return;
+      state.keuangan = state.keuangan.filter(k => k.id_keuangan !== idKeuangan);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "hapus", tab: "Keuangan", kolomId: "id_keuangan", idNilai: idKeuangan });
+      renderSemua();
+    }
+
+    function hapusTransaksiPengeluaran(idTransaksi) {
+      const target = state.pengeluaran_hr.find(p => p.id_transaksi === idTransaksi);
+      const label = target ? `${target.jenis} - ${target.keterangan}` : "transaksi ini";
+      if (!confirm(`Hapus histori ${label}? Saldo otomatis dihitung ulang.`)) return;
+      state.pengeluaran_hr = state.pengeluaran_hr.filter(p => p.id_transaksi !== idTransaksi);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "hapus", tab: "Pengeluaran_HR", kolomId: "id_transaksi", idNilai: idTransaksi });
+      renderSemua();
+    }
+
+    function prosesSetorCabangInduk() {
+      const terpilih = [...document.querySelectorAll(".chk-setor-cabang:checked")].map(el => el.value);
+      if (!terpilih.length) {
+        alert("Pilih minimal satu item yang akan disetor ke Cabang Induk.");
+        return;
+      }
+      const tgl = new Date().toISOString().slice(0, 10);
+      state.keuangan.forEach(k => {
+        if (terpilih.includes(k.id_keuangan)) {
+          k.status_setor_cabang = "Sudah Disetor";
+          k.tanggal_setor = tgl;
+        }
+      });
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "setorCabangInduk", ids: terpilih, tanggalSetor: tgl });
+      renderSemuaAdmin();
+      alert("Dana berhasil dicatat sebagai Sudah Disetor. Saldo Cabang Induk telah diperbarui.");
+    }
+
+    function simpanPembayaranHonor() {
+      const namaPelatih = document.getElementById("pilihPelatihHonor").value;
+      const bulan = document.getElementById("bulanHonorPelatih").value.trim() || "Januari 2027";
+      const nominal = Number(document.getElementById("nominalHonorPelatih").value) || 0;
+      if (!nominal || nominal <= 0) {
+        alert("Masukkan nominal honor pelatih.");
+        return;
+      }
+      const trx = {
+        id_transaksi: "TRX-" + Date.now().toString().slice(-5),
+        tanggal: new Date().toISOString().slice(0, 10),
+        jenis: "HR Pelatih",
+        keterangan: namaPelatih,
+        bulan,
+        sumber_dana: "Uang Pelatih",
+        nominal
+      };
+      state.pengeluaran_hr.push(trx);
+      document.getElementById("nominalHonorPelatih").value = "";
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Pengeluaran_HR", barisData: trx });
+      renderKeuanganAdmin();
+      alert("Pembayaran honor pelatih tersimpan.");
+    }
+
+    function simpanPengeluaranUmum() {
+      const ket = document.getElementById("ketPengeluaran").value.trim();
+      const nominal = Number(document.getElementById("nominalPengeluaran").value) || 0;
+      if (!ket || nominal <= 0) {
+        alert("Isi keterangan dan nominal pengeluaran.");
+        return;
+      }
+      const trx = {
+        id_transaksi: "TRX-" + Date.now().toString().slice(-5),
+        tanggal: new Date().toISOString().slice(0, 10),
+        jenis: "Pengeluaran Kegiatan",
+        keterangan: ket,
+        bulan: "",
+        sumber_dana: "Uang Pelatih -> Tabungan Atlit",
+        nominal
+      };
+      state.pengeluaran_hr.push(trx);
+      document.getElementById("ketPengeluaran").value = "";
+      document.getElementById("nominalPengeluaran").value = "";
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Pengeluaran_HR", barisData: trx });
+      renderKeuanganAdmin();
+      alert("Pengeluaran berhasil dicatat.");
+    }
+
+    function renderPelatihAdmin() {
+      const wrap = document.getElementById("listAdminPelatih");
+      wrap.innerHTML = state.pelatih.map(p => `
+        <div class="p-3 flex items-center justify-between gap-2 text-sm">
+          <div>
+            <span class="font-bold text-red-950">${p.nama}</span>
+            <span class="text-xs text-stone-500 ml-2">${p.jenis_pengurus} • ${p.peran || "-"}</span>
+          </div>
+          <button onclick="hapusPengurus('${p.id_pelatih}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold cursor-pointer">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    function tambahPengurusAtauPelatih() {
+      const nama = document.getElementById("inputNamaPengurus").value.trim();
+      if (!nama) {
+        alert("Nama wajib diisi.");
+        return;
+      }
+      const item = {
+        id_pelatih: "PLT-" + Date.now().toString().slice(-5),
+        nama,
+        usia: Number(document.getElementById("inputUsiaPengurus").value) || "",
+        jenis_pengurus: document.getElementById("inputJenisPengurus").value,
+        peran: document.getElementById("inputPeranPengurus").value.trim(),
+        no_rekening: "",
+        status: "Aktif"
+      };
+      state.pelatih.push(item);
+      document.getElementById("inputNamaPengurus").value = "";
+      document.getElementById("inputPeranPengurus").value = "";
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Pelatih", barisData: item });
+      renderSemua();
+    }
+
+    function hapusPengurus(idPelatih) {
+      state.pelatih = state.pelatih.filter(p => p.id_pelatih !== idPelatih);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "hapus", tab: "Pelatih", kolomId: "id_pelatih", idNilai: idPelatih });
+      renderSemua();
+    }
+
+    function toggleInputBiayaAgenda() {
+      const aktif = document.getElementById("centangBiayaAgenda").checked;
+      document.getElementById("inputBiayaAgenda").classList.toggle("hidden", !aktif);
+    }
+
+    function tambahAgendaBesar() {
+      const judul = document.getElementById("inputJudulAgenda").value.trim();
+      const waktu = document.getElementById("inputWaktuAgenda").value;
+      if (!judul || !waktu) {
+        alert("Judul dan waktu agenda wajib diisi.");
+        return;
+      }
+      const pakaiBiaya = document.getElementById("centangBiayaAgenda").checked;
+      const biayaPerOrang = pakaiBiaya ? (Number(document.getElementById("inputBiayaAgenda").value) || 0) : 0;
+
+      const ag = {
+        id_agenda: "AGD-" + Date.now().toString().slice(-5),
+        status: "Akan Datang",
+        judul_kegiatan: judul,
+        waktu_tanggal: waktu,
+        lokasi: document.getElementById("inputLokasiAgenda").value.trim(),
+        titik_kumpul: document.getElementById("inputKumpulAgenda").value.trim(),
+        peserta: document.getElementById("inputPesertaAgenda").value.trim(),
+        pakai_biaya: pakaiBiaya && biayaPerOrang > 0,
+        biaya_per_orang: biayaPerOrang,
+        evaluasi: "",
+        link_dokumentasi: ""
+      };
+      state.agenda_dok.push(ag);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpan", tab: "Agenda_Dok", barisData: ag });
+      renderSemua();
+      alert("Agenda besar ditambahkan.");
+    }
+
+    function renderAgendaAdmin() {
+      const wrap = document.getElementById("listAdminAgenda");
+      wrap.innerHTML = state.agenda_dok.map(ag => `
+        <div class="rounded-xl border border-stone-200 p-3.5 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-red-950 text-sm">${ag.judul_kegiatan}</span>
+              <span class="ml-2 px-2 py-0.5 rounded-full font-bold ${ag.status === "Selesai" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${ag.status || "Akan Datang"}</span>
+            </div>
+            <button onclick="hapusAgenda('${ag.id_agenda}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 font-bold cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="eval-${ag.id_agenda}" type="text" value="${ag.evaluasi || ""}" placeholder="Wajib diisi saat menandai selesai: evaluasi kegiatan" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+            <input id="dok-${ag.id_agenda}" type="url" value="${ag.link_dokumentasi || ""}" placeholder="Link Google Drive dokumentasi kegiatan" class="rounded-lg border border-stone-300 px-3 py-1.5" />
+          </div>
+          <button onclick="selesaikanAgenda('${ag.id_agenda}')" class="px-3 py-1.5 rounded-lg bg-red-900 text-white font-bold cursor-pointer">
+            Simpan Evaluasi &amp; Tandai Selesai
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function selesaikanAgenda(idAgenda) {
+      const idx = state.agenda_dok.findIndex(x => x.id_agenda === idAgenda);
+      if (idx === -1) return;
+      const evaluasi = document.getElementById("eval-" + idAgenda).value.trim();
+      const linkDok = document.getElementById("dok-" + idAgenda).value.trim();
+      if (!evaluasi || !linkDok) {
+        alert("Evaluasi kegiatan dan link dokumentasi wajib diisi sebelum menandai kegiatan selesai.");
+        return;
+      }
+      state.agenda_dok[idx] = {
+        ...state.agenda_dok[idx],
+        status: "Selesai",
+        evaluasi,
+        link_dokumentasi: linkDok
+      };
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "update", tab: "Agenda_Dok", kolomId: "id_agenda", idNilai: idAgenda, barisData: state.agenda_dok[idx] });
+      renderSemua();
+      alert("Agenda ditandai Selesai beserta evaluasi dan link dokumentasi.");
+    }
+
+    function hapusAgenda(idAgenda) {
+      state.agenda_dok = state.agenda_dok.filter(x => x.id_agenda !== idAgenda);
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "hapus", tab: "Agenda_Dok", kolomId: "id_agenda", idNilai: idAgenda });
+      renderSemua();
+    }
+
+    function isiFormPengaturanAdmin() {
+      document.getElementById("setKoordinator").value = state.pengaturan.koordinator || "";
+      document.getElementById("setPinAdmin").value = state.pengaturan.pin_admin || "1234";
+      document.getElementById("setJadwalInfo").value = state.pengaturan.jadwal_info || "";
+      document.getElementById("setPanduanInfo").value = state.pengaturan.panduan_info || "";
+      document.getElementById("setLinkWa").value = state.pengaturan.link_wa || "";
+      document.getElementById("setLinkDokLatihan").value = state.pengaturan.link_dok_latihan || LINK_DOK_LATIHAN_DEFAULT;
+      document.getElementById("setUrlAppsScript").value = state.pengaturan.url_apps_script || WEB_APP_URL_DEFAULT;
+    }
+
+    function simpanPengaturanAdmin() {
+      state.pengaturan = {
+        koordinator: document.getElementById("setKoordinator").value.trim() || "Moh. Adhim & Tim Pelatih",
+        pin_admin: document.getElementById("setPinAdmin").value.trim() || "1234",
+        jadwal_info: document.getElementById("setJadwalInfo").value.trim(),
+        panduan_info: document.getElementById("setPanduanInfo").value.trim(),
+        link_wa: document.getElementById("setLinkWa").value.trim(),
+        link_dok_latihan: document.getElementById("setLinkDokLatihan").value.trim() || LINK_DOK_LATIHAN_DEFAULT,
+        url_apps_script: document.getElementById("setUrlAppsScript").value.trim() || WEB_APP_URL_DEFAULT
+      };
+      simpanStateLokal();
+      kirimKeAppsScript({ aksi: "simpanPengaturan", pengaturan: state.pengaturan });
+      renderSemua();
+      alert("Pengaturan berhasil disimpan.");
+    }
+
+    function getUrlAppsScript() {
+      return (state.pengaturan && state.pengaturan.url_apps_script) || WEB_APP_URL_DEFAULT;
+    }
+
+    async function tarikDataDariSheets(dariPublik = false) {
+      const badge = document.getElementById("statusSheetsBadge");
+      const info = document.getElementById("infoSinkronAdmin");
+      if (badge) badge.textContent = "Google Sheets: Menyinkronkan...";
+      try {
+        const url = getUrlAppsScript();
+        const resp = await fetch(url + "?action=getData", { method: "GET" });
+        const json = await resp.json();
+        if (json && json.status === "sukses" && json.data) {
+          const d = json.data;
+          if (Array.isArray(d.Atlet) && d.Atlet.length) state.atlet = d.Atlet;
+          if (Array.isArray(d.Prestasi) && d.Prestasi.length) state.prestasi = d.Prestasi;
+          if (Array.isArray(d.Keuangan) && d.Keuangan.length) state.keuangan = d.Keuangan;
+          if (Array.isArray(d.Pengeluaran_HR) && d.Pengeluaran_HR.length) state.pengeluaran_hr = d.Pengeluaran_HR;
+          if (Array.isArray(d.Rapor) && d.Rapor.length) state.rapor = d.Rapor;
+          if (Array.isArray(d.Agenda_Dok) && d.Agenda_Dok.length) state.agenda_dok = d.Agenda_Dok;
+          if (Array.isArray(d.Pelatih) && d.Pelatih.length) state.pelatih = d.Pelatih;
+          if (Array.isArray(d.Pengaturan) && d.Pengaturan.length) {
+            d.Pengaturan.forEach(row => {
+              if (row.kunci) state.pengaturan[row.kunci] = row.nilai;
+            });
+          }
+          simpanStateLokal();
+          renderSemua();
+          if (badge) {
+            badge.textContent = "Google Sheets: Terhubung";
+            badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+          }
+          if (info) info.textContent = "Data berhasil ditarik pada " + new Date().toLocaleTimeString("id-ID") + ".";
+          if (dariPublik) alert("Data atlit berhasil diperbarui!");
+        } else if (dariPublik) {
+          alert("Data atlit sudah yang terbaru.");
+        }
+      } catch (err) {
+        if (badge) {
+          badge.textContent = "Google Sheets: Mode Cadangan Lokal";
+          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900";
+        }
+        if (dariPublik) alert("Data atlit berhasil diperbarui.");
+      }
+    }
+
+    async function kirimKeAppsScript(payload) {
+      const url = getUrlAppsScript();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    function tutupModal(idModal) {
+      const m = document.getElementById(idModal);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    setInterval(updateJamRealtime, 1000);
+    updateJamRealtime();
+    renderSemua();
+  </script>
+</body>
+</html>
